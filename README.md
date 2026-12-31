@@ -10,7 +10,7 @@ Play online: **https://is.gd/musicsandbox** (mirror: https://brandonzjg-ctrl.git
 - Choose note length (whole / half / quarter / eighth) and accidentals (♮ ♯ ♭) in the toolbar.
 - **▶ Play** plays the score, **Loop** repeats it, **Tempo** (BPM) sets the pace.
 - **Undo** steps back, **Demo** loads a short melody, **Clear** empties the staff.
-- **Space** plays/pauses the current score. The score saves in `localStorage` (`sms-score-v1`).
+- **Space** plays/pauses the current score. The score and tempo save in `localStorage` (`sms-score-v1`).
 
 `window.__music` exposes debug hooks; page errors are collected in `window.__err`.
 

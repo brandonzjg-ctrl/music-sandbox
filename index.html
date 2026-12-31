@@ -148,14 +148,16 @@ function accOff(a){ return a === '#' ? 1 : a === 'b' ? -1 : 0; }
 const DEMO = [8,8,7,6, 6,7,8,9, 10,10,9,8, 8,9].map((p,i,a) =>
   ({ p, acc:'', dur: i === 13 ? 2 : 1 }));
 
+let savedBpm = null;
 let notes = [];
 try {
   const saved = JSON.parse(localStorage.getItem('sms-score-v1') || 'null');
   if (saved && Array.isArray(saved.notes)) notes = saved.notes;
   else notes = DEMO.map(n => ({...n}));
+  if (saved && Number.isFinite(+saved.bpm)) savedBpm = Math.min(200, Math.max(40, Math.round(+saved.bpm)));
 } catch { notes = DEMO.map(n => ({...n})); }
 
-let bpm = 96, curDur = 1, curAcc = '', selected = -1;
+let bpm = savedBpm != null ? savedBpm : 96, curDur = 1, curAcc = '', selected = -1;
 let loop = false;
 
 const undoStack = [];
@@ -401,6 +403,7 @@ playBtn.addEventListener('click', () => playing ? stopPlayback() : startPlayback
 loopBtn.addEventListener('click', () => { loop = !loop; loopBtn.classList.toggle('on', loop); });
 tempoEl.addEventListener('input', () => {
   bpm = +tempoEl.value; bpmEl.textContent = bpm + ' BPM';
+  save();
   if (playing) restart();
 });
 document.getElementById('undoBtn').addEventListener('click', doUndo);
@@ -558,6 +561,7 @@ function tick(){
 }
 
 /* ---------- go ---------- */
+tempoEl.value = String(bpm);
 bpmEl.textContent = bpm + ' BPM';
 render();
 </script>
